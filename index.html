@@ -1,66 +1,167 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fake Job Posting Detector — Demo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="AI-powered Fake Job Posting Detector that analyzes job descriptions and identifies potentially fraudulent job postings.">
+
+    <title>Fake Job Posting Detector | AI-Powered</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+    <script src="./assets/css/js/script.js" defer></script>
 </head>
+
 <body>
 
-  <div class="app" role="application" aria-labelledby="app-heading">
-    <aside class="sidebar">
-      <h2>Quick Examples</h2>
-      <div class="examples">
-        <button data-text="Hiring for data entry job, work from home, no registration fee">Data entry WFH</button>
-        <button data-text="Looking for experienced Python developer at Google office">Real dev job</button>
-        <button data-text="Congratulations! You have won a free iPhone, click the link to claim">Scam prize</button>
-        <button data-text="Work from home and earn ₹1 lakh per month — apply now!">High pay WFH</button>
-      </div>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Fake Job Posting Detector</h1>
+            <p>AI-Powered Job Fraud Detection System</p>
+        </div>
+    </header>
 
-      <hr style="border:none;height:1px;background:rgba(255,255,255,0.12);margin:12px 0">
-      <div class="small">Add training sample</div>
-      <input id="sampleText" placeholder="Enter sample text" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:none">
-      <div style="display:flex;margin-top:8px;gap:8px">
-        <select id="sampleLabel" style="flex:1;padding:8px;border-radius:8px;border:none">
-          <option value="real">real</option>
-          <option value="fake">fake</option>
-        </select>
-        <button id="addRetrain" class="btn" style="padding:8px 10px">Add & Retrain</button>
-      </div>
-      <div style="margin-top:16px" class="small">Model trained in browser (Naive Bayes). Add samples to improve results.</div>
-    </aside>
+    <!-- Main Content -->
+    <main class="container">
 
-    <main class="main">
-      <div class="title">
-        <h1>🧠 Fake Job Posting Detector</h1>
-        <div style="font-size:13px;color:#556">No backend — runs client-side</div>
-      </div>
+        <!-- Introduction -->
+        <section class="intro">
+            <h2>Find Jobs. Stay Safe.</h2>
 
-      <div style="margin-top:12px" class="small">Enter job description:</div>
-      <textarea id="inputText" placeholder="Paste job description here..."></textarea>
+            <p>
+                Identify potentially fraudulent job postings using
+                Machine Learning and Natural Language Processing.
+                Analyze job descriptions and get an automated
+                risk assessment within seconds.
+            </p>
+        </section>
 
-      <div class="controls">
-        <button id="checkBtn" class="btn">🔍 Check Authenticity</button>
-        <button id="clearBtn" class="btn secondary">Clear</button>
-      </div>
+        <!-- Detector -->
+        <section class="detector">
 
-      <div id="result" class="result" aria-live="polite"></div>
-      <div id="confidence" class="confidence"></div>
-      <div class="progress" aria-hidden="true"><i id="progbar"></i></div>
+            <h2>Analyze a Job Posting</h2>
 
-      <div class="add-sample">
-        <div class="small">Or test quickly:</div>
-        <button data-text="Hiring for data entry job, work from home, no registration fee" class="btn secondary example-inline">Try Example</button>
-      </div>
+            <p>
+                Paste the complete job description below to
+                analyze its potential fraud risk.
+            </p>
+
+            <form id="jobForm">
+
+                <label for="jobText">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="jobText"
+                    name="jobText"
+                    rows="10"
+                    minlength="10"
+                    maxlength="20000"
+                    placeholder="Paste the job title, company information, responsibilities, requirements and other job details here..."
+                    required
+                ></textarea>
+
+                <button
+                    type="submit"
+                    id="analyzeButton"
+                >
+                    Analyze Job
+                </button>
+
+            </form>
+
+            <!-- Prediction Result -->
+            <div
+                id="result"
+                class="result"
+                aria-live="polite"
+                aria-atomic="true"
+            ></div>
+
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+
+            <h2>How It Works</h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h3>01. Enter Job Details</h3>
+                    <p>
+                        Paste the job description you want to analyze.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <h3>02. AI Analysis</h3>
+                    <p>
+                        The trained Machine Learning model
+                        analyzes the text using TF-IDF features.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <h3>03. View Results</h3>
+                    <p>
+                        Receive a prediction and estimated
+                        fraudulent-job probability.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technology -->
+        <section class="technology">
+
+            <h2>Technologies Used</h2>
+
+            <p>
+                Python | Scikit-learn | TF-IDF |
+                Naive Bayes | FastAPI | HTML |
+                CSS | JavaScript
+            </p>
+
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+
+            <h2>Disclaimer</h2>
+
+            <p>
+                This application is an academic Machine Learning
+                project developed for job posting risk screening.
+                Predictions are automated estimates and may be
+                inaccurate. Always independently verify employers,
+                recruiters and job offers before sharing personal
+                information or making payments.
+            </p>
+
+        </section>
 
     </main>
-  </div>
 
-  <div class="footer">Developed for DAA Mini Project • Browser Naive Bayes demo</div>
-
-<script src="js/script.js" defer></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                Fake Job Posting Detector |
+                AI & Data Science Project
+            </p>
+            <p>
+                Developed by Poorva Betwar
+            </p>
+        </div>
+    </footer>
 
 </body>
 </html>
+

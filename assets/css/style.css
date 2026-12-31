@@ -1,0 +1,553 @@
+
+/* =========================================
+   FAKE JOB POSTING DETECTOR
+   Premium AI Security Dashboard Theme
+========================================= */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #080d1b;
+    color: #e8edff;
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Ambient background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(67, 97, 238, 0.16), transparent 38%),
+        radial-gradient(ellipse at 85% 35%, rgba(139, 92, 246, 0.13), transparent 35%),
+        radial-gradient(ellipse at 50% 100%, rgba(14, 165, 233, 0.10), transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+::selection {
+    background: #6366f1;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 75px 20px 85px;
+    background: linear-gradient(135deg, #111b3a, #172554 55%, #312e81);
+    border-bottom: 1px solid rgba(148, 163, 255, 0.2);
+}
+
+.header::before,
+.header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.header::before {
+    width: 320px;
+    height: 320px;
+    background: rgba(59, 130, 246, 0.16);
+    top: -180px;
+    left: -70px;
+}
+
+.header::after {
+    width: 380px;
+    height: 380px;
+    background: rgba(139, 92, 246, 0.18);
+    bottom: -260px;
+    right: -70px;
+}
+
+.header h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 55px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, #ffffff, #a5c8ff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fadeUp 0.8s ease both;
+}
+
+.header p {
+    position: relative;
+    z-index: 1;
+    color: #c2d2f5;
+    font-size: 16px;
+    max-width: 650px;
+    margin: auto;
+    animation: fadeUp 1s ease both;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro {
+    text-align: center;
+    padding: 75px 15px 35px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.intro h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 4vw, 36px);
+    color: #f4f6ff;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    max-width: 760px;
+    margin: auto;
+    color: #a4b1cf;
+    font-size: 16px;
+}
+
+/* =========================================
+   MAIN DETECTOR PANEL
+========================================= */
+
+.detector {
+    position: relative;
+    max-width: 880px;
+    margin: 35px auto 75px;
+    padding: 42px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(25, 36, 68, 0.94), rgba(16, 25, 49, 0.97));
+    border: 1px solid rgba(129, 151, 255, 0.24);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(79, 70, 229, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: fadeUp 0.9s ease both;
+}
+
+.detector:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.4),
+        0 0 45px rgba(99, 102, 241, 0.14);
+}
+
+.detector h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    color: #f5f7ff;
+    margin-bottom: 10px;
+}
+
+.detector > p {
+    color: #a6b5d5;
+    margin-bottom: 28px;
+    font-size: 15px;
+}
+
+.detector label {
+    display: block;
+    font-weight: 600;
+    color: #dce6ff;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* =========================================
+   TEXT INPUT
+========================================= */
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 255, 0.24);
+    border-radius: 13px;
+    background: rgba(5, 12, 30, 0.72);
+    color: #edf2ff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+textarea::placeholder {
+    color: #71809f;
+}
+
+textarea:focus {
+    border-color: #818cf8;
+    background: rgba(8, 17, 39, 0.95);
+    box-shadow:
+        0 0 0 4px rgba(99, 102, 241, 0.13),
+        0 0 25px rgba(99, 102, 241, 0.10);
+}
+
+/* =========================================
+   ANALYZE BUTTON
+========================================= */
+
+button {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 22px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #4361ee, #7657ee, #8b5cf6);
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25);
+    transition: all 0.3s ease;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+    background: linear-gradient(100deg, #5275ff, #8665ff, #a06aff);
+}
+
+button:hover::before {
+    left: 140%;
+}
+
+button:active {
+    transform: scale(0.985);
+}
+
+button:disabled {
+    background: #475569;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   PREDICTION RESULT
+========================================= */
+
+.result {
+    margin-top: 28px;
+    padding: 25px;
+    border: 1px solid rgba(129, 151, 255, 0.22);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(30, 45, 82, 0.9), rgba(19, 30, 57, 0.95));
+    overflow-wrap: anywhere;
+    animation: fadeUp 0.45s ease both;
+}
+
+.result:empty {
+    display: none;
+}
+
+.result h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #c4b5fd;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.result p {
+    color: #d5def5;
+    margin: 8px 0;
+}
+
+.result small {
+    display: block;
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(148, 163, 255, 0.15);
+    color: #9baaca;
+    font-size: 13px;
+}
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.how-it-works {
+    padding: 55px 0 75px;
+    text-align: center;
+}
+
+.how-it-works h2,
+.technology h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #f1f4ff;
+    font-size: 30px;
+    margin-bottom: 35px;
+    letter-spacing: -0.7px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(29, 43, 77, 0.9), rgba(16, 27, 52, 0.95));
+    padding: 30px 22px;
+    border: 1px solid rgba(129, 151, 255, 0.17);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    transition: all 0.35s ease;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #4361ee, #a78bfa);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.step:hover {
+    transform: translateY(-8px);
+    border-color: rgba(129, 151, 255, 0.45);
+    box-shadow: 0 18px 40px rgba(43, 56, 130, 0.2);
+}
+
+.step:hover::before {
+    transform: scaleX(1);
+}
+
+.step h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #a5b4fc;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: #a7b5d2;
+    font-size: 14px;
+}
+
+/* =========================================
+   TECHNOLOGIES
+========================================= */
+
+.technology {
+    text-align: center;
+    padding: 45px 15px 65px;
+    border-top: 1px solid rgba(148, 163, 255, 0.12);
+}
+
+.technology p {
+    color: #aab8d6;
+    font-size: 15px;
+    max-width: 850px;
+    margin: auto;
+    line-height: 2;
+}
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.disclaimer {
+    position: relative;
+    background: rgba(120, 83, 22, 0.13);
+    border: 1px solid rgba(245, 183, 77, 0.22);
+    border-left: 4px solid #eab45c;
+    padding: 25px;
+    margin: 20px 0 65px;
+    border-radius: 10px;
+}
+
+.disclaimer h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    margin-bottom: 8px;
+    color: #f5c779;
+    font-size: 19px;
+}
+
+.disclaimer p {
+    color: #d4c4a4;
+    font-size: 14px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    position: relative;
+    background: #060a16;
+    border-top: 1px solid rgba(148, 163, 255, 0.15);
+    color: #9baaca;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.footer p {
+    margin: 5px;
+    font-size: 13px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detector {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .header {
+        padding: 60px 18px;
+    }
+
+    .header h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .intro {
+        padding: 55px 12px 25px;
+    }
+
+    .intro h2 {
+        font-size: 27px;
+    }
+
+    .intro p {
+        font-size: 14px;
+    }
+
+    .detector {
+        margin: 25px auto 50px;
+        padding: 23px 18px;
+        border-radius: 16px;
+    }
+
+    .detector h2 {
+        font-size: 23px;
+    }
+
+    textarea {
+        min-height: 190px;
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .how-it-works h2,
+    .technology h2 {
+        font-size: 26px;
+    }
+
+    .disclaimer {
+        padding: 18px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
