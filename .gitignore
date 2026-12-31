@@ -1,7 +1,28 @@
 
+# Python virtual environment
 .venv/
+venv/
+
+# Python cache files
 __pycache__/
 *.py[cod]
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# IDE settings
+.vscode/
+
+# Dataset files - do not upload raw datasets
+backend/data/*.csv
+backend/data/*.zip
+backend/data/*.xlsx
+
+# Keep Git placeholder files
+!backend/data/.gitkeep
